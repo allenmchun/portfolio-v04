@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <script>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "dark") {
+          document.documentElement.classList.add("site-dark");
+        }
+        var navEntry = performance.getEntriesByType("navigation")[0];
+        var navType = navEntry ? navEntry.type : "navigate";
+        var entered = sessionStorage.getItem("allen-entered");
+        if (!(navType === "reload" || (navType === "navigate" && !entered))) {
+          document.documentElement.classList.add("skip-preloader");
+        }
+        sessionStorage.setItem("allen-entered", "1");
+      } catch (e) {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact | Allen</title>
+    <link rel="icon" href="media/logo-ac.svg" type="image/svg+xml">
+    <meta name="description" content="Contact Allen Chun.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="page-contact">
+    <div class="preloader" id="preloader">
+      <svg class="loader-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="status" aria-label="Loading">
+        <path d="M 12 8 C 14.21 8 16 9.79 16 12 C 16 14.21 14.21 16 12 16 C 9.79 16 8 14.21 8 12 C 8 9.79 9.79 8 12 8 Z">
+          <animate attributeName="d" dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" values="M 12 8 C 14.21 8 16 9.79 16 12 C 16 14.21 14.21 16 12 16 C 9.79 16 8 14.21 8 12 C 8 9.79 9.79 8 12 8 Z;M 12 12 C 14 8.5 19 8.5 19 12 C 19 15.5 14 15.5 12 12 C 10 8.5 5 8.5 5 12 C 5 15.5 10 15.5 12 12 Z;M 12 16 C 14.21 16 16 14.21 16 12 C 16 9.79 14.21 8 12 8 C 9.79 8 8 9.79 8 12 C 8 14.21 9.79 16 12 16 Z;M 12 12 C 14 8.5 19 8.5 19 12 C 19 15.5 14 15.5 12 12 C 10 8.5 5 8.5 5 12 C 5 15.5 10 15.5 12 12 Z;M 12 8 C 14.21 8 16 9.79 16 12 C 16 14.21 14.21 16 12 16 C 9.79 16 8 14.21 8 12 C 8 9.79 9.79 8 12 8 Z"></animate>
+        </path>
+      </svg>
+    </div>
+    <header class="site-header">
+      <div class="brand">
+        <a class="brand-mark" href="index.html" aria-label="Home">
+          <svg viewBox="80.972 97.824 350.029 316.35" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M426.119,402.929C427.192,405.394 426.952,408.234 425.479,410.483C424.006,412.732 421.499,414.087 418.811,414.088C399.222,414.093 361.473,414.103 347.434,414.106C344.156,414.107 341.211,412.102 340.011,409.052C328.842,380.667 273.909,241.055 258.938,203.006C258.331,201.462 256.839,200.448 255.179,200.451C253.52,200.455 252.032,201.475 251.431,203.022C236.641,241.082 182.43,380.591 171.368,409.06C170.174,412.131 167.219,414.154 163.924,414.155C149.967,414.159 112.736,414.169 93.274,414.174C90.567,414.174 88.042,412.813 86.554,410.551C85.067,408.289 84.818,405.43 85.892,402.945C108.217,351.278 200.596,137.482 215.647,102.65C216.908,99.732 219.782,97.842 222.961,97.842C236.776,97.838 274.09,97.828 287.927,97.824C291.119,97.824 294.007,99.715 295.282,102.642C310.48,137.521 403.672,351.411 426.119,402.929Z"/>
+            <path fill="currentColor" d="M430.875,140.908C430.874,138.774 430.025,136.728 428.516,135.22C427.006,133.712 424.959,132.865 422.825,132.866C387.548,132.885 248.294,132.96 248.294,132.96C202.649,132.985 165.703,140.474 137.455,155.867C99.973,176.099 80.972,209.502 80.997,256.076C81.022,302.21 100.058,335.593 137.563,356.223C165.827,371.147 202.781,379.036 248.426,379.012C248.426,379.012 387.889,378.937 423.036,378.918C427.436,378.915 431.001,375.347 430.999,370.947C430.995,363.654 430.989,352.915 430.985,345.611C430.983,341.193 427.399,337.614 422.982,337.616C387.584,337.635 246.773,337.711 246.773,337.711C170.156,337.752 131.561,310.531 131.532,256.049C131.503,201.566 170.068,174.304 246.686,174.263C246.686,174.263 387.549,174.187 422.914,174.168C425.03,174.167 427.059,173.325 428.555,171.828C430.05,170.331 430.89,168.301 430.889,166.184C430.885,158.907 430.879,148.206 430.875,140.908Z"/>
+          </svg>
+        </a>
+        <h1><a href="index.html">Allen Chun</a></h1>
+        <p class="descriptor">Independent Research Studio</p>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="about.html">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="contact-controls">
+      <nav class="socials" aria-label="Contact">
+        <button type="button" class="social-link" data-name="email" data-email="allenchun7@ucla.edu" aria-label="Copy email">
+          <span class="email-icons">
+            <svg class="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+          </span>
+        </button>
+        <a class="social-link" data-name="github" href="https://github.com/allenmchun" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+          </svg>
+        </a>
+        <a class="social-link" data-name="linkedin" href="https://www.linkedin.com/in/allenchun" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+          </svg>
+        </a>
+        <a class="social-link" data-name="x" href="https://x.com/allenmchun" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+          </svg>
+        </a>
+      </nav>
+      <button type="button" class="theme-toggle" aria-pressed="true" aria-label="Switch to dark mode">
+        <span class="theme-toggle-icons">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </span>
+      </button>
+      </div>
+    </main>
+    <script>
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.left = "-9999px";
+          document.body.appendChild(area);
+          area.select();
+          try {
+            document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+          } catch (error) {
+            reject(error);
+          } finally {
+            area.remove();
+          }
+        });
+      }
+
+      var root = document.documentElement;
+      function dark() {
+        return root.classList.contains("site-dark");
+      }
+      function syncTheme(button) {
+        var isDark = dark();
+        button.setAttribute("aria-pressed", isDark ? "false" : "true");
+        button.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      }
+      document.querySelectorAll(".theme-toggle").forEach(function (button) {
+        syncTheme(button);
+        button.addEventListener("click", function () {
+          root.classList.toggle("site-dark");
+          try {
+            localStorage.setItem("portfolio-theme", dark() ? "dark" : "light");
+          } catch (e) {}
+          syncTheme(button);
+        });
+      });
+
+      document.querySelectorAll("[data-email]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          copyText(button.getAttribute("data-email")).then(function () {
+            button.setAttribute("data-copied", "true");
+            button.setAttribute("aria-label", "Email copied");
+            window.clearTimeout(button.copyTimer);
+            button.copyTimer = window.setTimeout(function () {
+              button.removeAttribute("data-copied");
+              button.setAttribute("aria-label", "Copy email");
+            }, 1600);
+          });
+        });
+      });
+    </script>
+    <script src="preloader.js"></script>
+    <script src="logo.js"></script>
+  </body>
+</html>

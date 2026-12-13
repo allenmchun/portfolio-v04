@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <script>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "dark") {
+          document.documentElement.classList.add("site-dark");
+        }
+        var navEntry = performance.getEntriesByType("navigation")[0];
+        var navType = navEntry ? navEntry.type : "navigate";
+        var entered = sessionStorage.getItem("allen-entered");
+        if (!(navType === "reload" || (navType === "navigate" && !entered))) {
+          document.documentElement.classList.add("skip-preloader");
+        }
+        sessionStorage.setItem("allen-entered", "1");
+      } catch (e) {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Allen | Data & Design Engineer</title>
+    <link rel="icon" href="media/logo-ac.svg" type="image/svg+xml">
+    <meta name="description" content="Allen Chun. Independent Research Studio.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="preloader" id="preloader">
+      <svg class="loader-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="status" aria-label="Loading">
+        <path d="M 12 8 C 14.21 8 16 9.79 16 12 C 16 14.21 14.21 16 12 16 C 9.79 16 8 14.21 8 12 C 8 9.79 9.79 8 12 8 Z">
+          <animate attributeName="d" dur="5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" values="M 12 8 C 14.21 8 16 9.79 16 12 C 16 14.21 14.21 16 12 16 C 9.79 16 8 14.21 8 12 C 8 9.79 9.79 8 12 8 Z;M 12 12 C 14 8.5 19 8.5 19 12 C 19 15.5 14 15.5 12 12 C 10 8.5 5 8.5 5 12 C 5 15.5 10 15.5 12 12 Z;M 12 16 C 14.21 16 16 14.21 16 12 C 16 9.79 14.21 8 12 8 C 9.79 8 8 9.79 8 12 C 8 14.21 9.79 16 12 16 Z;M 12 12 C 14 8.5 19 8.5 19 12 C 19 15.5 14 15.5 12 12 C 10 8.5 5 8.5 5 12 C 5 15.5 10 15.5 12 12 Z;M 12 8 C 14.21 8 16 9.79 16 12 C 16 14.21 14.21 16 12 16 C 9.79 16 8 14.21 8 12 C 8 9.79 9.79 8 12 8 Z"></animate>
+        </path>
+      </svg>
+    </div>
+    <header class="site-header">
+      <div class="brand">
+        <a class="brand-mark" href="index.html" aria-label="Home">
+          <svg viewBox="80.972 97.824 350.029 316.35" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M426.119,402.929C427.192,405.394 426.952,408.234 425.479,410.483C424.006,412.732 421.499,414.087 418.811,414.088C399.222,414.093 361.473,414.103 347.434,414.106C344.156,414.107 341.211,412.102 340.011,409.052C328.842,380.667 273.909,241.055 258.938,203.006C258.331,201.462 256.839,200.448 255.179,200.451C253.52,200.455 252.032,201.475 251.431,203.022C236.641,241.082 182.43,380.591 171.368,409.06C170.174,412.131 167.219,414.154 163.924,414.155C149.967,414.159 112.736,414.169 93.274,414.174C90.567,414.174 88.042,412.813 86.554,410.551C85.067,408.289 84.818,405.43 85.892,402.945C108.217,351.278 200.596,137.482 215.647,102.65C216.908,99.732 219.782,97.842 222.961,97.842C236.776,97.838 274.09,97.828 287.927,97.824C291.119,97.824 294.007,99.715 295.282,102.642C310.48,137.521 403.672,351.411 426.119,402.929Z"/>
+            <path fill="currentColor" d="M430.875,140.908C430.874,138.774 430.025,136.728 428.516,135.22C427.006,133.712 424.959,132.865 422.825,132.866C387.548,132.885 248.294,132.96 248.294,132.96C202.649,132.985 165.703,140.474 137.455,155.867C99.973,176.099 80.972,209.502 80.997,256.076C81.022,302.21 100.058,335.593 137.563,356.223C165.827,371.147 202.781,379.036 248.426,379.012C248.426,379.012 387.889,378.937 423.036,378.918C427.436,378.915 431.001,375.347 430.999,370.947C430.995,363.654 430.989,352.915 430.985,345.611C430.983,341.193 427.399,337.614 422.982,337.616C387.584,337.635 246.773,337.711 246.773,337.711C170.156,337.752 131.561,310.531 131.532,256.049C131.503,201.566 170.068,174.304 246.686,174.263C246.686,174.263 387.549,174.187 422.914,174.168C425.03,174.167 427.059,173.325 428.555,171.828C430.05,170.331 430.89,168.301 430.889,166.184C430.885,158.907 430.879,148.206 430.875,140.908Z"/>
+          </svg>
+        </a>
+        <h1><a href="index.html">Allen Chun</a></h1>
+        <p class="descriptor">Independent Research Studio</p>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main id="work">
+      <ul class="projects">
+        <li class="card">
+          <a href="https://escholarship.org/uc/item/3xr99615#main" target="_blank" rel="noopener noreferrer">
+            <div class="cover">
+              <img src="media/portfolio-orl.jpg" alt="">
+            </div>
+            <h2>Offline RL in the ICU</h2>
+            <p>Data Science</p>
+          </a>
+        </li>
+        <li class="card">
+          <a href="https://public.tableau.com/app/profile/allen8597/viz/nypd-2025_17719923490270/NYPD2025Arrests" target="_blank" rel="noopener noreferrer">
+            <div class="cover">
+              <img src="media/portfolio-nyc.jpg" alt="">
+            </div>
+            <h2>NYC Crime Index</h2>
+            <p>Data Visualization</p>
+          </a>
+        </li>
+        <li class="card">
+          <a href="https://medium.com/@allenmchun/using-k-means-clustering-to-identify-nba-player-similarity-2b33f11e3aa7" target="_blank" rel="noopener noreferrer">
+            <div class="cover">
+              <img src="media/portfolio-kmeans.png" alt="">
+            </div>
+            <h2>K-Means Clustering</h2>
+            <p>Sports Analytics</p>
+          </a>
+        </li>
+        <li class="card">
+          <a href="https://public.tableau.com/app/profile/allen8597/viz/ManchesterUnited2022-2023/ManchesterUnited" target="_blank" rel="noopener noreferrer">
+            <div class="cover">
+              <img class="shift-down" src="media/portfolio-mufc.jpg" alt="">
+            </div>
+            <h2>Manchester is Red</h2>
+            <p>Data Visualization</p>
+          </a>
+        </li>
+        <li class="card">
+          <a href="https://allenchun.com/parametric-analysis-geographic-salary-levels.pdf" target="_blank" rel="noopener noreferrer">
+            <div class="cover">
+              <img src="media/portfolio-indeed.jpg" alt="">
+            </div>
+            <h2>Pay Variance Analysis</h2>
+            <p>Data Analytics</p>
+          </a>
+        </li>
+        <li class="card">
+          <a href="https://allenchun.com/predicting-nba-salaries.pdf" target="_blank" rel="noopener noreferrer">
+            <div class="cover">
+              <img src="media/portfolio-nba-salaries.jpeg" alt="">
+            </div>
+            <h2>Predicting NBA Salaries</h2>
+            <p>Data Science</p>
+          </a>
+        </li>
+        <li class="card">
+          <a href="https://www.bruinsportsanalytics.org/journalism/why-the-houston-rockets-small-ball-experiment-failed" target="_blank" rel="noopener noreferrer">
+            <div class="cover">
+              <img src="media/portfolio-rockets.png" alt="">
+            </div>
+            <h2>Rockets Small Ball</h2>
+            <p>Sports Analytics</p>
+          </a>
+        </li>
+        <li class="card">
+          <a href="https://ucladatares.medium.com/analyzing-domestic-airlines-and-flights-4ea21f31d932" target="_blank" rel="noopener noreferrer">
+            <div class="cover">
+              <img src="media/portfolio-airlines.jpg" alt="">
+            </div>
+            <h2>US Flight Analytics</h2>
+            <p>Data Analytics</p>
+          </a>
+        </li>
+      </ul>
+    </main>
+    <script src="preloader.js"></script>
+    <script src="logo.js"></script>
+  </body>
+</html>
